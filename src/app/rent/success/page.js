@@ -14,7 +14,6 @@ export default function RentSuccessPage() {
       setCountdown((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
-          router.push('/');
           return 0;
         }
         return prev - 1;
@@ -22,7 +21,13 @@ export default function RentSuccessPage() {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [router]);
+  }, []);
+
+  useEffect(() => {
+    if (countdown === 0) {
+      router.push('/');
+    }
+  }, [countdown, router]);
 
   return (
     <div className="bg-gray-50 min-h-screen">

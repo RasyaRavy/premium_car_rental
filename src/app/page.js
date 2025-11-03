@@ -85,6 +85,7 @@ export default function Beranda() {
       category: "Supercar",
       price: "Rp 4,500,000",
       period: "/hari",
+      image: "/assets/Ferrari 488 GTB.png",
       specs: {
         engine: "3.9L Twin-Turbo V8",
         power: "661 HP",

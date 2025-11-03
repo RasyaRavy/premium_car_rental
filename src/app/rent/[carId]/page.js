@@ -26,7 +26,7 @@ export default function RentCarPage() {
     licenseNumber: '',
     startDate: '',
     endDate: '',
-    pickupLocation: '',
+    pickupLocation: 'Jl Premium IV No 18',
     additionalServices: []
   });
 
@@ -108,6 +108,7 @@ export default function RentCarPage() {
       category: "Supercar",
       price: "Rp 4,500,000",
       period: "/hari",
+      image: "/assets/Ferrari 488 GTB.png",
       specs: {
         engine: "3.9L Twin-Turbo V8",
         power: "661 HP",
@@ -294,12 +295,13 @@ export default function RentCarPage() {
           {/* Car Info */}
           <div className="bg-white rounded-2xl shadow-lg overflow-hidden mb-8">
             {/* Car Image */}
-            <div className="relative h-96 bg-gradient-to-br from-blue-50 to-gray-50">
+            <div className="relative h-96 bg-gradient-to-br from-blue-50 to-gray-50 flex items-center justify-center">
               {selectedCar.image ? (
                 <img
                   src={selectedCar.image}
                   alt={selectedCar.name}
-                  className="w-full h-full object-contain p-4"
+                  className="max-w-[70%] h-auto object-contain"
+                  style={selectedCar.name === "Ferrari 488 GTB" ? { transform: 'scaleX(-1)' } : {}}
                 />
               ) : (
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-gray-100 flex items-center justify-center">
@@ -482,21 +484,41 @@ export default function RentCarPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Pickup Location *
+                  Lokasi Pickup
                 </label>
-                <select
-                  name="pickupLocation"
-                  value={formData.pickupLocation}
-                  onChange={handleInputChange}
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900 bg-white"
-                >
-                  <option value="">Select pickup location</option>
-                  <option value="office">Rentique Office - Jl. Veteran No. 123</option>
-                  <option value="airport">Malang Airport</option>
-                  <option value="hotel">Hotel Pickup (Additional Fee)</option>
-                  <option value="custom">Custom Location (Additional Fee)</option>
-                </select>
+                <div className="relative">
+                  <input
+                    type="text"
+                    name="pickupLocation"
+                    value={formData.pickupLocation}
+                    readOnly
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 text-gray-700 cursor-not-allowed"
+                  />
+                  <div className="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none">
+                    <svg
+                      className="w-5 h-5 text-green-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                    </svg>
+                  </div>
+                </div>
+                <p className="mt-2 text-sm text-gray-600">
+                  📍 Lokasi pickup tetap di alamat ini dengan akses mudah dan parkir gratis
+                </p>
               </div>
 
               {/* Additional Services */}

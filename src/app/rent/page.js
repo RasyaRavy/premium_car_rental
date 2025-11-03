@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
@@ -12,7 +12,7 @@ const formatCurrency = (amount) => {
   return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 };
 
-export default function RentPage() {
+function RentPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const carId = searchParams.get("carId");
@@ -26,7 +26,7 @@ export default function RentPage() {
     licenseNumber: "",
     startDate: "",
     endDate: "",
-    pickupLocation: "",
+    pickupLocation: "Jl Premium IV No 18",
     additionalServices: [],
   });
 
@@ -110,6 +110,7 @@ export default function RentPage() {
       category: "Supercar",
       price: "Rp 4,500,000",
       period: "/hari",
+      image: "/assets/Ferrari 488 GTB.png",
       specs: {
         engine: "3.9L Twin-Turbo V8",
         power: "661 HP",
@@ -431,27 +432,42 @@ export default function RentPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Pickup Location *
+                      Lokasi Pickup
                     </label>
-                    <select
-                      name="pickupLocation"
-                      value={formData.pickupLocation}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    >
-                      <option value="">Select pickup location</option>
-                      <option value="office">
-                        Rentique Office - Jl. Veteran No. 123
-                      </option>
-                      <option value="airport">Malang Airport</option>
-                      <option value="hotel">
-                        Hotel Pickup (Additional Fee)
-                      </option>
-                      <option value="custom">
-                        Custom Location (Additional Fee)
-                      </option>
-                    </select>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        name="pickupLocation"
+                        value={formData.pickupLocation}
+                        readOnly
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 text-gray-700 cursor-not-allowed"
+                      />
+                      <div className="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none">
+                        <svg
+                          className="w-5 h-5 text-green-600"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
+                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                          />
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
+                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                    <p className="mt-2 text-sm text-gray-600">
+                      📍 Lokasi pickup tetap di alamat ini dengan akses mudah
+                      dan parkir gratis
+                    </p>
                   </div>
 
                   {/* Additional Services */}
@@ -603,5 +619,24 @@ export default function RentPage() {
 
       <Footer />
     </div>
+  );
+}
+export default function RentPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="bg-gray-50 min-h-screen">
+          <Header />
+          <div className="pt-24 pb-16">
+            <div className="max-w-6xl mx-auto px-6 text-center">
+              <div className="text-gray-500">Loading...</div>
+            </div>
+          </div>
+          <Footer />
+        </div>
+      }
+    >
+      <RentPageContent />
+    </Suspense>
   );
 }

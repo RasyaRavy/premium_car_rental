@@ -12,6 +12,7 @@ export default function CarCard({ car }) {
             fill
             quality={100}
             className="object-contain"
+            style={car.name === "Ferrari 488 GTB" ? { transform: 'scaleX(-1)' } : {}}
           />
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-300 flex items-center justify-center">
