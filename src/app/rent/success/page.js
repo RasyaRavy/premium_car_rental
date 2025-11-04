@@ -1,33 +1,11 @@
 'use client';
 
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 
 export default function RentSuccessPage() {
   const router = useRouter();
-  const [countdown, setCountdown] = useState(10);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCountdown((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    if (countdown === 0) {
-      router.push('/');
-    }
-  }, [countdown, router]);
 
   return (
     <div className="bg-gray-50 min-h-screen">
@@ -118,11 +96,6 @@ export default function RentSuccessPage() {
               >
                 Browse More Cars
               </button>
-            </div>
-
-            {/* Auto Redirect Notice */}
-            <div className="mt-8 text-sm text-gray-500">
-              You will be automatically redirected to the home page in {countdown} seconds
             </div>
           </div>
         </div>
